@@ -4,3 +4,6 @@
 [submodule "poti"]
 	path = poti
 	url = https://github.com/BonRadar/poti
+[submodule "koordinator"]
+	path = koordinator
+	url = https://github.com/BonRadar/koordinator
