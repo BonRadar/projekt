@@ -12,7 +12,7 @@ BonRadar za iskanje kosila združi dva zunanja vira: restavracije s študentsko 
 Sistem razdelimo na tri storitve, vsako z eno odgovornostjo:
 
 - **`koordinator`**: edina vstopna točka frontenda za iskanje. Pokliče `restavracije` za kandidate in `poti` za pot tja in nazaj. Preveri časovno okno in odprtost ob prihodu. Če je zadetkov premalo, zahteva naslednjo stran restavracij.
-- **`restavracije`**: hrani podatke o restavracijah iz StudentMeal, jih sinhronizira ročno in periodično ter vrača seznam po zračni razdalji. `GET /v1/restaurants/{id}` kliče frontend neposredno.
+- **`restavracije`**: hrani podatke o restavracijah iz StudentMeal, jih sinhronizira ročno in periodično ter vrača seznam po zračni razdalji. `GET /api/v1/restaurants/{id}` kliče frontend neposredno.
 - **`poti`**: izračuna eno pot A → B z LPP. Koordinator jo kliče dvakrat na restavracijo (tja in nazaj); batch endpointa ni.
 
 ## Posledice
