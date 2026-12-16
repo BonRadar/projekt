@@ -33,9 +33,9 @@ flowchart TD
 
     S -->|"uporablja<br/>HTTPS"| FE
     FE -->|"iskanje restavracij<br/>REST/JSON"| K
-    FE -->|"podrobnosti restavracije<br/>GET /v1/restaurants/{id}"| R
-    K -->|"najbližje restavracije, po straneh<br/>GET /v1/restaurants"| R
-    K -->|"pot tja in nazaj (2 klica na restavracijo)<br/>GET /v1/routes"| P
+    FE -->|"podrobnosti restavracije<br/>GET /api/v1/restaurants/{id}"| R
+    K -->|"najbližje restavracije, po straneh<br/>GET /api/v1/restaurants"| R
+    K -->|"pot tja in nazaj (2 klica na restavracijo)<br/>GET /api/v1/routes"| P
     R -->|"bere in piše<br/>JDBC"| DB
     R -->|"sinhronizacija<br/>HTTPS/JSON"| SM
     P -->|"vozni redi in povezave<br/>HTTPS/JSON"| LPP
@@ -44,5 +44,5 @@ flowchart TD
 ## Opombe
 
 - Vse storitve so v svojem repozitoriju in vključene v korenski repozitorij kot git submoduli ([ADR-0003](../adr/0003-root-repository-with-submodules.md)).
-- Vsi endpointi storitev so pod `/v1`. Natančne pogodbe so v `openapi.yaml` posamezne storitve.
+- Vsi endpointi storitev so pod `/api/v1`. Natančne pogodbe so v `openapi.yaml` posamezne storitve.
 - `koordinator` in `poti` sta brez stanja, zato ju je mogoče poljubno replicirati.
