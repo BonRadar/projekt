@@ -1,6 +1,6 @@
 # ADR-0005: Vozni red LPP v `poti` iz datoteke GTFS, v pomnilniku
 
-Status: predlagano
+Status: sprejeto
 Datum: 2026-12-23
 
 ## Kontekst
