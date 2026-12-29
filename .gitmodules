@@ -7,3 +7,6 @@
 [submodule "koordinator"]
 	path = koordinator
 	url = https://github.com/BonRadar/koordinator
+[submodule "frontend"]
+	path = frontend
+	url = https://github.com/BonRadar/frontend
