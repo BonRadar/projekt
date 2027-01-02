@@ -1,0 +1,73 @@
+# cel sistem BonRadar iz submodulov
+# pred zagonom: cp .env.example .env
+name: bonradar
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ${DB_NAME:?nastavi DB_NAME v .env}
+      POSTGRES_USER: ${DB_USER:?nastavi DB_USER v .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?nastavi DB_PASSWORD v .env}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 3s
+      retries: 20
+
+  restavracije:
+    build: ./restavracije
+    image: restavracije:1.0.0
+    ports:
+      # aplikacija teh vrat ne potrebuje (nginx kliče storitev prek omrežja Compose);
+      # odprta so za neposredne klice s tega računalnika, npr. Swagger UI
+      - "127.0.0.1:8081:8080"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      # baza se po zagonu napolni sama
+      BONRADAR_SYNC_SCHEDULED_ENABLED: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  poti:
+    build: ./poti
+    image: poti:1.0.0
+    ports:
+      # kot pri restavracije: samo za neposredne klice s tega računalnika
+      - "127.0.0.1:8082:8080"
+    stop_grace_period: 25s
+
+  # Začasni nadomestek, dokler koordinator ni implementiran: vsak klic vrne 503.
+  # Brez imena "koordinator" se nginx v frontendu ne zažene.
+  koordinator:
+    image: nginxinc/nginx-unprivileged:stable-alpine
+    configs:
+      - source: koordinator_placeholder
+        target: /etc/nginx/conf.d/default.conf
+
+  frontend:
+    build: ./frontend
+    image: frontend:1.0.0
+    ports:
+      - "4200:8080"
+    depends_on:
+      - restavracije
+      - koordinator
+
+configs:
+  koordinator_placeholder:
+    content: |
+      server {
+        listen 8080;
+        default_type application/problem+json;
+        location / {
+          return 503 '{"type":"about:blank","title":"Koordinator is not implemented yet","status":503}';
+        }
+      }
+
+volumes:
+  pgdata:
