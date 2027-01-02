@@ -33,7 +33,7 @@ docker compose up -d --build
 | Del | Naslov |
 |---|---|
 | spletni odjemalec | http://localhost:4200 |
-| `restavracije` | http://localhost:8081/q/swagger-ui in `/v1/...` |
+| `restavracije` | http://localhost:8081/q/swagger-ui in `/api/v1/...` |
 | `poti` | http://localhost:8082/q/health |
 
 `koordinator` še ni implementiran, zato ga nadomešča začasna storitev in iskanje kosila vrne napako. Pregled restavracij deluje, ko se baza napolni s podatki.
